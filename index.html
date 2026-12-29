@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Code Scanner &amp; Generator</title>
+<meta name="description" content="Scan a QR code or barcode, then regenerate it with custom text and styling.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fff8ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <div class="brand">▦ QR &amp; Barcode</div>
+    <button id="accountBtn" class="account-btn" type="button">👤 Sign in</button>
+  </header>
+
+  <h1>Scan it. Restyle it. Share it.</h1>
+  <p class="sub">Load a QR code or barcode from a photo — or scan it — then regenerate it with your own text and style.</p>
+
+  <div class="toggle" role="tablist" aria-label="Code type">
+    <button id="modeQr" type="button" class="on">QR Code</button>
+    <button id="modeBarcode" type="button">Barcode</button>
+  </div>
+
+  <section class="card">
+    <button id="loadPhotoBtn" class="primary big" type="button">🖼️ Load from photo</button>
+    <input id="photoInput" type="file" accept="image/*" hidden>
+    <button id="scanBtn" class="secondary big" type="button">📷 Scan with camera</button>
+    <p class="hint">…or paste an image anywhere on this page. We auto-detect QR Code vs Barcode — and the barcode type.</p>
+    <div id="cameraBox" class="camera hidden">
+      <video id="cameraVideo" playsinline muted></video>
+      <button id="stopCameraBtn" class="secondary" type="button">Stop camera</button>
+    </div>
+    <div id="detected" class="detected hidden" role="status"></div>
+    <div id="choices" class="choices hidden"></div>
+    <div id="scanError" class="error hidden" role="alert"></div>
+  </section>
+
+  <section class="card">
+    <label class="label" for="caption">Text on top</label>
+    <div class="row">
+      <input id="caption" type="text" placeholder="e.g. Scan me! 掃我啦" maxlength="60" autocomplete="off">
+      <div class="seg" aria-label="Text size">
+        <button type="button" data-size="S">S</button>
+        <button type="button" data-size="M" class="on">M</button>
+        <button type="button" data-size="L">L</button>
+      </div>
+    </div>
+
+    <label class="label" for="content">Content</label>
+    <textarea id="content" rows="2" placeholder="Type or paste a link / text / number…" autocomplete="off"></textarea>
+    <div id="formatRow" class="formats hidden" aria-label="Barcode format"></div>
+    <div id="contentError" class="error hidden" role="alert"></div>
+    <div class="row actions">
+      <button id="copyBtn" class="secondary" type="button">Copy</button>
+      <button id="openBtn" class="secondary" type="button">Open link</button>
+      <button id="clearBtn" class="secondary" type="button">Clear</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="label">Theme</div>
+    <div id="themes" class="themes"></div>
+    <div id="previewLabel" class="preview-label"></div>
+    <canvas id="preview" width="600" height="720"></canvas>
+    <div class="row actions">
+      <button id="downloadBtn" class="primary" type="button">⬇ Download PNG</button>
+      <button id="shareBtn" class="secondary" type="button">↗ Share</button>
+      <button id="saveBtn" class="secondary" type="button">♥ Save</button>
+    </div>
+    <p id="saveHint" class="hint"></p>
+  </section>
+
+  <section class="card">
+    <div class="label">Saved designs <span id="savedScope" class="scope"></span></div>
+    <div id="savedList" class="saved"></div>
+  </section>
+</main>
+
+<div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Account and sharing">
+  <div class="modal-card">
+    <button id="authClose" class="modal-close" type="button" aria-label="Close">✕</button>
+    <div id="authBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
